@@ -344,7 +344,7 @@ namespace HHG.Common.Runtime
 
             foreach (Vector2 dir in directions)
             {
-                float distance = Vector2.Distance(direction, dir);
+                float distance = Vector2.Distance(direction, dir.normalized);
                 if (distance < closestDistance)
                 {
                     closestDistance = distance;
