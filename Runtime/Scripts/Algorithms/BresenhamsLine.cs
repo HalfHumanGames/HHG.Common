@@ -7,6 +7,10 @@ namespace HHG.Common.Runtime
     {
         public static bool CanDrawLine(Vector3Int start, Vector3Int end, HashSet<Vector3Int> obstacles)
         {
+            // Start is also checked immediately
+            // in the while loop's first iteration
+            if (obstacles.Contains(end)) return false;
+
             int x0 = start.x;
             int y0 = start.y;
             int x1 = end.x;
