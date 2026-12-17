@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -20,14 +19,14 @@ namespace HHG.Common.Runtime
     public class Invoker<T> : ICanAddFrequencyOrTerminator<T>, ICanAddTerminator<T>
     {
         protected MonoBehaviour invoker;
-        protected Action done;
+        protected System.Action done;
         protected float startDelay;
         protected InvokeDelayer startDelayer;
         protected float delay;
         protected bool realtime;
         protected int repetitions = 1;
-        protected Func<bool> when;
-        protected Func<bool> check;
+        protected System.Func<bool> when;
+        protected System.Func<bool> check;
         protected InvokeFrequency frequency;
         protected InvokeTerminator terminator;
 
@@ -42,13 +41,13 @@ namespace HHG.Common.Runtime
 
         }
 
-        public Invoker(MonoBehaviour mono, Action onDone = null)
+        public Invoker(MonoBehaviour mono, System.Action onDone = null)
         {
             invoker = mono;
             done = onDone;
         }
 
-        public void Initialize(MonoBehaviour mono, Action onDone = null)
+        public void Initialize(MonoBehaviour mono, System.Action onDone = null)
         {
             invoker = mono;
             done = onDone;
@@ -89,7 +88,7 @@ namespace HHG.Common.Runtime
             return this;
         }
 
-        public ICanAddFrequencyOrTerminator<T> When(Func<bool> func)
+        public ICanAddFrequencyOrTerminator<T> When(System.Func<bool> func)
         {
             startDelayer = InvokeDelayer.When;
             when = func;
@@ -149,21 +148,21 @@ namespace HHG.Common.Runtime
             return this;
         }
 
-        public ICanDo<T> While(Func<bool> func)
+        public ICanDo<T> While(System.Func<bool> func)
         {
             terminator = InvokeTerminator.While;
             check = func;
             return this;
         }
 
-        public ICanDo<T> Until(Func<bool> func)
+        public ICanDo<T> Until(System.Func<bool> func)
         {
             terminator = InvokeTerminator.Until;
             check = func;
             return this;
         }
 
-        public Coroutine Every(float seconds, Action<T> func, T arg = default)
+        public Coroutine Every(float seconds, System.Action<T> func, T arg = default)
         {
             terminator = InvokeTerminator.RepeatForever;
             frequency = InvokeFrequency.Every;
@@ -171,7 +170,7 @@ namespace HHG.Common.Runtime
             return Do(func, arg);
         }
 
-        public Coroutine Every(float seconds, bool real, Action<T> func, T arg = default)
+        public Coroutine Every(float seconds, bool real, System.Action<T> func, T arg = default)
         {
             terminator = InvokeTerminator.RepeatForever;
             frequency = InvokeFrequency.Every;
@@ -180,7 +179,7 @@ namespace HHG.Common.Runtime
             return Do(func, arg);
         }
 
-        public Coroutine EveryRealtime(float seconds, Action<T> func, T arg = default)
+        public Coroutine EveryRealtime(float seconds, System.Action<T> func, T arg = default)
         {
             terminator = InvokeTerminator.RepeatForever;
             frequency = InvokeFrequency.Every;
@@ -189,53 +188,53 @@ namespace HHG.Common.Runtime
             return Do(func, arg);
         }
 
-        public Coroutine EachFixed(Action<T> func, T arg = default)
+        public Coroutine EachFixed(System.Action<T> func, T arg = default)
         {
             terminator = InvokeTerminator.RepeatForever;
             frequency = InvokeFrequency.EachFixed;
             return Do(func, arg);
         }
 
-        public Coroutine EachFrame(Action<T> func, T arg = default)
+        public Coroutine EachFrame(System.Action<T> func, T arg = default)
         {
             terminator = InvokeTerminator.RepeatForever;
             frequency = InvokeFrequency.EachFrame;
             return Do(func, arg);
         }
 
-        public Coroutine Repeat(int num, Action<T> func, T arg = default)
+        public Coroutine Repeat(int num, System.Action<T> func, T arg = default)
         {
             terminator = InvokeTerminator.Repeat;
             repetitions = num;
             return Do(func, arg);
         }
 
-        public Coroutine RepeatForever(Action<T> func, T arg = default)
+        public Coroutine RepeatForever(System.Action<T> func, T arg = default)
         {
             terminator = InvokeTerminator.RepeatForever;
             return Do(func, arg);
         }
 
-        public Coroutine While(Func<bool> func, Action<T> func2, T arg = default)
+        public Coroutine While(System.Func<bool> func, System.Action<T> func2, T arg = default)
         {
             terminator = InvokeTerminator.While;
             check = func;
             return Do(func2, arg);
         }
 
-        public Coroutine Until(Func<bool> func, Action<T> func2, T arg = default)
+        public Coroutine Until(System.Func<bool> func, System.Action<T> func2, T arg = default)
         {
             terminator = InvokeTerminator.Until;
             check = func;
             return Do(func2, arg);
         }
 
-        public Coroutine Do(Action<T> action, T arg = default)
+        public Coroutine Do(System.Action<T> action, T arg = default)
         {
             return invoker.StartCoroutine(invoke(action, arg));
         }
 
-        private IEnumerator invoke(Action<T> action, T arg)
+        private IEnumerator invoke(System.Action<T> action, T arg)
         {
             switch (startDelayer)
             {

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
@@ -16,7 +15,7 @@ namespace HHG.Common.Runtime
 
         private float seconds;
         private float timeScale;
-        private Func<float> getter;
+        private System.Func<float> getter;
 
         public WaitForSecondsScaled(float secs, float scale)
         {
@@ -30,7 +29,7 @@ namespace HHG.Common.Runtime
             timeScale = scale;
         }
 
-        public WaitForSecondsScaled(float secs, Func<float> scale)
+        public WaitForSecondsScaled(float secs, System.Func<float> scale)
         {
             seconds = secs;
             getter = scale;

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -40,7 +39,7 @@ namespace HHG.Common.Runtime
         private bool[,] visited;
         private int mask;
         private float distance = -1;
-        private Func<Vector3Int, bool> found;
+        private System.Func<Vector3Int, bool> found;
 
         public FloodFill(BoundsData<int> boundsData, FloodFillMode fillMode, bool fillDiagonal, params int[] layers) : this(boundsData, fillMode, fillDiagonal, layers.ToFlags())
         {
@@ -81,12 +80,12 @@ namespace HHG.Common.Runtime
             return TrySearch(start, p => targets.Contains(p), maxDistance, fillResult);
         }
 
-        public bool TrySearch(Vector3Int start, Func<Vector3Int, bool> searchFunc, FloodFillSearchResult fillResult)
+        public bool TrySearch(Vector3Int start, System.Func<Vector3Int, bool> searchFunc, FloodFillSearchResult fillResult)
         {
             return TrySearch(start, searchFunc, -1, fillResult);
         }
 
-        public bool TrySearch(Vector3Int start, Func<Vector3Int, bool> searchFunc, float maxDistance, FloodFillSearchResult fillResult)
+        public bool TrySearch(Vector3Int start, System.Func<Vector3Int, bool> searchFunc, float maxDistance, FloodFillSearchResult fillResult)
         {
             op = FloodFillOperation.Search;
             found = searchFunc;
@@ -167,7 +166,7 @@ namespace HHG.Common.Runtime
 
         private void ClearVisited()
         {
-            Array.Clear(visited, 0, visited.Length);
+            System.Array.Clear(visited, 0, visited.Length);
         }
 
         private bool IsValidStartIndex((int x, int y) pos)

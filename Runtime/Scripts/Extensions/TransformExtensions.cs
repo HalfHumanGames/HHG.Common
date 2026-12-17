@@ -74,6 +74,13 @@ namespace HHG.Common.Runtime
             transform.localScale = other.localScale;
         }
 
+        public static void SetLocal(this Transform transform, Matrix4x4 matrix)
+        {
+            transform.localPosition = matrix.GetPosition();
+            transform.localRotation = matrix.rotation;
+            transform.localScale = matrix.lossyScale;
+        }
+
         public static void SetPosition(this Transform transform, float x, float y, float z = 0)
         {
             transform.position = new Vector3(x, y, z);

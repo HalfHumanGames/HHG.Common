@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
@@ -11,7 +10,7 @@ namespace HHG.Common.Runtime
 			{
 				PlayerPrefs.DeleteKey(fileName);
 			}
-			catch (Exception e)
+			catch (System.Exception e)
 			{
                 Debug.LogException(e);
 			}
@@ -23,7 +22,7 @@ namespace HHG.Common.Runtime
 			{
 				return PlayerPrefs.HasKey(fileName);
 			}
-			catch (Exception e)
+			catch (System.Exception e)
 			{
 				Debug.LogException(e);
 				return false;
@@ -35,9 +34,9 @@ namespace HHG.Common.Runtime
 			try
 			{
 				string base64Tex = PlayerPrefs.GetString(fileName, null);
-				return Convert.FromBase64String(base64Tex);
+				return System.Convert.FromBase64String(base64Tex);
 			}
-			catch (Exception e)
+			catch (System.Exception e)
 			{
                 Debug.LogException(e);
 				return new byte[0];
@@ -48,11 +47,11 @@ namespace HHG.Common.Runtime
 		{
 			try
 			{
-				string base64Tex = Convert.ToBase64String(bytes);
+				string base64Tex = System.Convert.ToBase64String(bytes);
 				PlayerPrefs.SetString(fileName, base64Tex);
 				PlayerPrefs.Save();
 			}
-			catch (Exception e)
+			catch (System.Exception e)
 			{
                 Debug.LogException(e);
 			}

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+#if HHG_ADDRESSABLES
 using UnityEngine.AddressableAssets;
+#endif
 
 namespace HHG.Common.Runtime
 {
@@ -108,7 +110,7 @@ namespace HHG.Common.Runtime
                     }
                 }
 
-#if UNITY_6000_0_OR_NEWER
+#if HHG_ADDRESSABLES
 
                 string key = typeof(T).Name;
 

@@ -1,0 +1,24 @@
+{
+    "name": "HHG.Common.Navigation",
+    "rootNamespace": "HHG.Common.Runtime",
+    "references": [
+        "GUID:8413476b1284ef74fa7300662f10cca9"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HHG_NAVIGATION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.modules.ai",
+            "expression": "1.0.0",
+            "define": "HHG_NAVIGATION"
+        }
+    ],
+    "noEngineReferences": false
+}

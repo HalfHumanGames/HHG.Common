@@ -1,5 +1,3 @@
-using System;
-
 namespace HHG.Common.Runtime
 {
     public enum EaseType
@@ -44,7 +42,7 @@ namespace HHG.Common.Runtime
             return easeType.GetEase().Invoke(t);
         }
 
-        public static Func<float, float> GetEase(this EaseType easeType)
+        public static System.Func<float, float> GetEase(this EaseType easeType)
         {
             switch (easeType)
             {

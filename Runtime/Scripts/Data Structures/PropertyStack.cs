@@ -1,11 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class PropertyStack<T>
     {
         public T Value => stack.Count == 0 ? default : stack[stack.Count - 1].Value;

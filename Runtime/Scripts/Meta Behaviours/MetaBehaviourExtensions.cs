@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -91,7 +90,7 @@ namespace HHG.Common.Runtime
             return (T)gameObject.GetMetaBehaviour(typeof(T));
         }
 
-        public static MetaBehaviour GetMetaBehaviour(this GameObject gameObject, Type type)
+        public static MetaBehaviour GetMetaBehaviour(this GameObject gameObject, System.Type type)
         {
             return gameObject.GetComponents<MetaBehaviourRunner>().FirstOrDefault(r => type.IsAssignableFrom(r.Behaviour.GetType()))?.Behaviour;
         }
@@ -101,7 +100,7 @@ namespace HHG.Common.Runtime
             return (T)gameObject.GetMetaBehaviourInChildren(typeof(T));
         }
 
-        public static MetaBehaviour GetMetaBehaviourInChildren(this GameObject gameObject, Type type)
+        public static MetaBehaviour GetMetaBehaviourInChildren(this GameObject gameObject, System.Type type)
         {
             return gameObject.GetComponentsInChildren<MetaBehaviourRunner>().FirstOrDefault(r => type.IsAssignableFrom(r.Behaviour.GetType()))?.Behaviour;
         }
@@ -111,7 +110,7 @@ namespace HHG.Common.Runtime
             return (T)gameObject.GetMetaBehaviourInParent(typeof(T));
         }
 
-        public static MetaBehaviour GetMetaBehaviourInParent(this GameObject gameObject, Type type)
+        public static MetaBehaviour GetMetaBehaviourInParent(this GameObject gameObject, System.Type type)
         {
             return gameObject.GetComponentsInParent<MetaBehaviourRunner>().FirstOrDefault(r => type.IsAssignableFrom(r.Behaviour.GetType()))?.Behaviour;
         }
@@ -122,7 +121,7 @@ namespace HHG.Common.Runtime
             return runners.Where(r => typeof(T).IsAssignableFrom(r.Behaviour.GetType())).Select(r => (T)r.Behaviour).ToArray();
         }
 
-        public static MetaBehaviour[] GetMetaBehaviours(this GameObject gameObject, Type type)
+        public static MetaBehaviour[] GetMetaBehaviours(this GameObject gameObject, System.Type type)
         {
             MetaBehaviourRunner[] runners = gameObject.GetComponents<MetaBehaviourRunner>();
             return runners.Where(r => type.IsAssignableFrom(r.Behaviour.GetType())).Select(r => r.Behaviour).ToArray();
@@ -134,7 +133,7 @@ namespace HHG.Common.Runtime
             return runners.Where(r => typeof(T).IsAssignableFrom(r.Behaviour.GetType())).Select(r => (T)r.Behaviour).ToArray();
         }
 
-        public static MetaBehaviour[] GetMetaBehavioursInChildren(this GameObject gameObject, Type type)
+        public static MetaBehaviour[] GetMetaBehavioursInChildren(this GameObject gameObject, System.Type type)
         {
             MetaBehaviourRunner[] runners = gameObject.GetComponentsInChildren<MetaBehaviourRunner>();
             return runners.Where(r => type.IsAssignableFrom(r.Behaviour.GetType())).Select(r => r.Behaviour).ToArray();
@@ -146,7 +145,7 @@ namespace HHG.Common.Runtime
             return runners.Where(r => typeof(T).IsAssignableFrom(r.Behaviour.GetType())).Select(r => (T)r.Behaviour).ToArray();
         }
 
-        public static MetaBehaviour[] GetMetaBehavioursInParent(this GameObject gameObject, Type type)
+        public static MetaBehaviour[] GetMetaBehavioursInParent(this GameObject gameObject, System.Type type)
         {
             MetaBehaviourRunner[] runners = gameObject.GetComponentsInParent<MetaBehaviourRunner>();
             return runners.Where(r => type.IsAssignableFrom(r.Behaviour.GetType())).Select(r => r.Behaviour).ToArray();

@@ -1,11 +1,9 @@
-using System;
-
 namespace HHG.Common.Runtime
 {
     public interface IDataProxy
     {
         public object WeakValue { get; set; }
-        public IDataProxy WeakBind(Action<object> action);
+        public IDataProxy WeakBind(System.Action<object> action);
         public void Release();
     }
 
@@ -13,6 +11,6 @@ namespace HHG.Common.Runtime
     {
         public static readonly IDataProxy<T> Empty = new DataBinding<T>();
         public T Value { get; set; }
-        public IDataProxy<T> Bind(Action<T> bind = null);
+        public IDataProxy<T> Bind(System.Action<T> bind = null);
     }
 }

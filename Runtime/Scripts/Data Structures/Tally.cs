@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
@@ -6,7 +5,7 @@ using UnityEngine;
 
 namespace HHG.Common.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public struct Tally : IEnumerable<int>
     {
         private const int min = 33;
@@ -29,7 +28,7 @@ namespace HHG.Common.Runtime
         {
             if (value < 0 || value >= range)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), $"Value must be between 0 and {range - 1}.");
+                throw new System.ArgumentOutOfRangeException(nameof(value), $"Value must be between 0 and {range - 1}.");
             }
 
             StringBuilder sb = new StringBuilder(tally ?? string.Empty);

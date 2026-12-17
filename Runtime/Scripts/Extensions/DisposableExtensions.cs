@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
@@ -19,7 +18,7 @@ namespace HHG.Common.Runtime
             {
                 copy.AddRange(tracked);
 
-                foreach (IDisposable disposable in copy)
+                foreach (System.IDisposable disposable in copy)
                 {
                     disposable.Dispose();
                 }
@@ -28,7 +27,7 @@ namespace HHG.Common.Runtime
             }
         }
 
-        public static IDisposable DisposeOnSceneUnloaded(this IDisposable disposable)
+        public static System.IDisposable DisposeOnSceneUnloaded(this System.IDisposable disposable)
         {
             Tracked track = Pool.Get<Tracked>();
             track.Initialize(disposable);
@@ -36,12 +35,12 @@ namespace HHG.Common.Runtime
             return track;
         }
 
-        private class Tracked : IDisposable
+        private class Tracked : System.IDisposable
         {
-            private IDisposable disposable;
+            private System.IDisposable disposable;
             private bool disposed;
 
-            public void Initialize(IDisposable newDisposable)
+            public void Initialize(System.IDisposable newDisposable)
             {
                 disposable = newDisposable;
                 disposed = false;

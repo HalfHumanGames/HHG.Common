@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +11,7 @@ namespace HHG.Common.Runtime
         {
             if (layerNames == null)
             {
-                throw new ArgumentNullException("layerNames");
+                throw new System.ArgumentNullException("layerNames");
             }
 
             int layerMask = 0;

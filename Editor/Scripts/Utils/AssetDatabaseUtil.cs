@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -16,7 +15,7 @@ namespace HHG.Common.Editor
 
         public static T FindAsset<T>() where T : Object
         {
-            Type type = typeof(T);
+            System.Type type = typeof(T);
             string guid = AssetDatabase.FindAssets($"t:{type.Name}").FirstOrDefault();
             string path = AssetDatabase.GUIDToAssetPath(guid);
             return AssetDatabase.LoadAssetAtPath<T>(path);
@@ -24,7 +23,7 @@ namespace HHG.Common.Editor
 
         public static T[] FindAssets<T>() where T : Object
         {
-            Type type = typeof(T);
+            System.Type type = typeof(T);
             string[] guids = AssetDatabase.FindAssets($"t:{type.Name}");
             string[] paths = guids.Select(g => AssetDatabase.GUIDToAssetPath(g)).ToArray();
             return paths.Select(p => AssetDatabase.LoadAssetAtPath<T>(p)).ToArray();

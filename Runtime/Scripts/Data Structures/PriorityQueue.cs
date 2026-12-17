@@ -1,10 +1,9 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 
 namespace HHG.Common.Runtime
 {
-    public class PriorityQueue<T, TPriority> : ICollection<KeyValuePair<T, TPriority>> where TPriority : IComparable<TPriority>
+    public class PriorityQueue<T, TPriority> : ICollection<KeyValuePair<T, TPriority>> where TPriority : System.IComparable<TPriority>
     {
         private List<KeyValuePair<T, TPriority>> elements = new List<KeyValuePair<T, TPriority>>();
         private Dictionary<T, int> elementIndices = new Dictionary<T, int>();
@@ -25,7 +24,7 @@ namespace HHG.Common.Runtime
         {
             if (elements.Count == 0)
             {
-                throw new InvalidOperationException("The priority queue is empty.");
+                throw new System.InvalidOperationException("The priority queue is empty.");
             }
 
             T result = elements[0].Key;

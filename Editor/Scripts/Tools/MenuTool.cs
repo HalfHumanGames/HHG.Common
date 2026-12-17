@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
@@ -7,7 +6,7 @@ namespace HHG.Common.Editor
 {
     public static class MenuTool
     {
-        private static readonly Type type = Type.GetType("UnityEditor.Menu, UnityEditor");
+        private static readonly System.Type type = System.Type.GetType("UnityEditor.Menu, UnityEditor");
 
         public static void SetChecked(string menuPath, bool isChecked)
         {
@@ -39,7 +38,7 @@ namespace HHG.Common.Editor
             return (string[])CallInternalMethod(nameof(ExtractSubmenus), menuPath);
         }
 
-        public static void AddMenuItem(string name, string shortcut, bool isChecked, int priority, Action execute, Func<bool> validate)
+        public static void AddMenuItem(string name, string shortcut, bool isChecked, int priority, System.Action execute, System.Func<bool> validate)
         {
             CallInternalMethod(nameof(AddMenuItem), name, shortcut, isChecked, priority, execute, validate);
         }

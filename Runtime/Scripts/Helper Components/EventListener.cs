@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -25,7 +24,7 @@ namespace HHG.Common.Runtime
         ISubmitHandler,
         IUpdateSelectedHandler
     {
-        [Flags]
+        [System.Flags]
         private enum Events
         {
             Awake = 1 << 0,

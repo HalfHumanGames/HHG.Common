@@ -1,0 +1,25 @@
+{
+    "name": "HHG.Common.Tilemap",
+    "rootNamespace": "HHG.Common.Runtime",
+    "references": [
+        "GUID:8413476b1284ef74fa7300662f10cca9",
+        "GUID:696a0953692949b40bec8730e64e1fdd"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HHG_TILEMAP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.modules.tilemap",
+            "expression": "1.0.0",
+            "define": "HHG_TILEMAP"
+        }
+    ],
+    "noEngineReferences": false
+}

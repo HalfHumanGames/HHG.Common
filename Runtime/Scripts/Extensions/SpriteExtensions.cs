@@ -1,4 +1,6 @@
+using Unity.Collections;
 using UnityEngine;
+using UnityEngine.U2D;
 
 namespace HHG.Common.Runtime
 {
@@ -55,6 +57,26 @@ namespace HHG.Common.Runtime
                 rect.xMax / size.x, // Max X
                 rect.yMax / size.y  // Max Y
             );
+        }
+
+        // The bind pose maps the sprite's local space into the named bone's space, so a renderer parented
+        // to that bone with this as its local matrix lines up exactly as the rig would skin it.
+        public static bool TryGetBindPose(this Sprite sprite, string boneName, out Matrix4x4 bindPose)
+        {
+            SpriteBone[] bones = sprite.GetBones();
+            NativeSlice<Matrix4x4> bindPoses = sprite.GetBindPoses();
+
+            for (int i = 0; i < bones.Length && i < bindPoses.Length; i++)
+            {
+                if (bones[i].name == boneName)
+                {
+                    bindPose = bindPoses[i];
+                    return true;
+                }
+            }
+
+            bindPose = Matrix4x4.identity;
+            return false;
         }
     }
 }

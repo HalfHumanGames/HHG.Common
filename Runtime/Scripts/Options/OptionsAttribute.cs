@@ -1,9 +1,7 @@
-using System;
-
 namespace HHG.Common.Runtime
 {
-    [AttributeUsage(AttributeTargets.Property, Inherited = true, AllowMultiple = false)]
-    public class OptionsAttribute : Attribute
+    [System.AttributeUsage(System.AttributeTargets.Property, Inherited = true, AllowMultiple = false)]
+    public class OptionsAttribute : System.Attribute
     {
 
     }

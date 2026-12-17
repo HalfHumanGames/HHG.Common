@@ -1,5 +1,4 @@
 using HHG.Common.Runtime;
-using System;
 using System.Text.RegularExpressions;
 using UnityEditor;
 
@@ -14,11 +13,11 @@ namespace HHG.Common.Editor
             return property.serializedObject.FindProperty(path);
         }
 
-        public static Type GetPropertyType(this SerializedProperty property)
+        public static System.Type GetPropertyType(this SerializedProperty property)
         {
             string pattern = @"PPtr<\$?(.*?)>";
             string typeName = Regex.Replace(property.type, pattern, "$1");
-            Type type = TypeUtil.FindType(typeName);
+            System.Type type = TypeUtil.FindType(typeName);
             return type;
         }
 

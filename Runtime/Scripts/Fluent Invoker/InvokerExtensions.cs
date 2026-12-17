@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
@@ -27,7 +26,7 @@ namespace HHG.Common.Runtime
             return invoker.NextFixed();
         }
 
-        public static ICanAddFrequencyOrTerminator<T> When<T>(this Invoker<T> invoker, Func<bool> check)
+        public static ICanAddFrequencyOrTerminator<T> When<T>(this Invoker<T> invoker, System.Func<bool> check)
         {
             return invoker.When(check);
         }
@@ -62,87 +61,87 @@ namespace HHG.Common.Runtime
             return invoker.Repeat(repetitions);
         }
 
-        public static ICanDo<T> While<T>(this Invoker<T> invoker, Func<bool> check)
+        public static ICanDo<T> While<T>(this Invoker<T> invoker, System.Func<bool> check)
         {
             return invoker.While(check);
         }
 
-        public static ICanDo<T> Until<T>(this Invoker<T> invoker, Func<bool> check)
+        public static ICanDo<T> Until<T>(this Invoker<T> invoker, System.Func<bool> check)
         {
             return invoker.Until(check);
         }
 
-        public static Coroutine After<T>(this Invoker<T> invoker, float seconds, Action<T> func, T arg = default)
+        public static Coroutine After<T>(this Invoker<T> invoker, float seconds, System.Action<T> func, T arg = default)
         {
             return invoker.After(seconds).Do(func, arg);
         }
 
-        public static Coroutine After<T>(this Invoker<T> invoker, float seconds, bool realtime, Action<T> func, T arg = default)
+        public static Coroutine After<T>(this Invoker<T> invoker, float seconds, bool realtime, System.Action<T> func, T arg = default)
         {
             return invoker.After(seconds, realtime).Do(func, arg);
         }
 
-        public static Coroutine AfterRealtime<T>(this Invoker<T> invoker, float seconds, Action<T> func, T arg = default)
+        public static Coroutine AfterRealtime<T>(this Invoker<T> invoker, float seconds, System.Action<T> func, T arg = default)
         {
             return invoker.After(seconds, true).Do(func, arg);
         }
 
-        public static Coroutine NextFrame<T>(this Invoker<T> invoker, Action<T> func, T arg = default)
+        public static Coroutine NextFrame<T>(this Invoker<T> invoker, System.Action<T> func, T arg = default)
         {
             return invoker.NextFrame().Do(func, arg);
         }
 
-        public static Coroutine NextFixed<T>(this Invoker<T> invoker, Action<T> func, T arg = default)
+        public static Coroutine NextFixed<T>(this Invoker<T> invoker, System.Action<T> func, T arg = default)
         {
             return invoker.NextFixed().Do(func, arg);
         }
 
-        public static Coroutine When<T>(this Invoker<T> invoker, Func<bool> check, Action<T> func, T arg = default)
+        public static Coroutine When<T>(this Invoker<T> invoker, System.Func<bool> check, System.Action<T> func, T arg = default)
         {
             return invoker.When(check).Do(func, arg);
         }
 
-        public static Coroutine Every<T>(this Invoker<T> invoker, float seconds, Action<T> func, T arg = default)
+        public static Coroutine Every<T>(this Invoker<T> invoker, float seconds, System.Action<T> func, T arg = default)
         {
             return invoker.Every(seconds).Do(func, arg);
         }
 
-        public static Coroutine Every<T>(this Invoker<T> invoker, float seconds, bool realtime, Action<T> func, T arg = default)
+        public static Coroutine Every<T>(this Invoker<T> invoker, float seconds, bool realtime, System.Action<T> func, T arg = default)
         {
             return invoker.Every(seconds, realtime).Do(func, arg);
         }
 
-        public static Coroutine EveryRealtime<T>(this Invoker<T> invoker, float seconds, Action<T> func, T arg = default)
+        public static Coroutine EveryRealtime<T>(this Invoker<T> invoker, float seconds, System.Action<T> func, T arg = default)
         {
             return invoker.Every(seconds, true).Do(func, arg);
         }
 
-        public static Coroutine EachFrame<T>(this Invoker<T> invoker, Action<T> func, T arg = default)
+        public static Coroutine EachFrame<T>(this Invoker<T> invoker, System.Action<T> func, T arg = default)
         {
             return invoker.EachFrame().Do(func, arg);
         }
 
-        public static Coroutine EachFixed<T>(this Invoker<T> invoker, Action<T> func, T arg = default)
+        public static Coroutine EachFixed<T>(this Invoker<T> invoker, System.Action<T> func, T arg = default)
         {
             return invoker.EachFixed().Do(func, arg);
         }
 
-        public static Coroutine RepeatForever<T>(this Invoker<T> invoker, Action<T> func, T arg = default)
+        public static Coroutine RepeatForever<T>(this Invoker<T> invoker, System.Action<T> func, T arg = default)
         {
             return invoker.RepeatForever().Do(func, arg);
         }
 
-        public static Coroutine Repeat<T>(this Invoker<T> invoker, int repetitions, Action<T> func, T arg = default)
+        public static Coroutine Repeat<T>(this Invoker<T> invoker, int repetitions, System.Action<T> func, T arg = default)
         {
             return invoker.Repeat(repetitions).Do(func, arg);
         }
 
-        public static Coroutine While<T>(this Invoker<T> invoker, Func<bool> check, Action<T> func, T arg = default)
+        public static Coroutine While<T>(this Invoker<T> invoker, System.Func<bool> check, System.Action<T> func, T arg = default)
         {
             return invoker.While(check).Do(func, arg);
         }
 
-        public static Coroutine Until<T>(this Invoker<T> invoker, Func<bool> check, Action<T> func, T arg = default)
+        public static Coroutine Until<T>(this Invoker<T> invoker, System.Func<bool> check, System.Action<T> func, T arg = default)
         {
             return invoker.Until(check).Do(func, arg);
         }
@@ -171,7 +170,7 @@ namespace HHG.Common.Runtime
             return mono.GetInvokerFromObjectPool<T>().NextFixed();
         }
 
-        public static ICanAddFrequencyOrTerminator<T> When<T>(this MonoBehaviour mono, Func<bool> check)
+        public static ICanAddFrequencyOrTerminator<T> When<T>(this MonoBehaviour mono, System.Func<bool> check)
         {
             return mono.GetInvokerFromObjectPool<T>().When(check);
         }
@@ -206,87 +205,87 @@ namespace HHG.Common.Runtime
             return mono.GetInvokerFromObjectPool<T>().Repeat(repetitions);
         }
 
-        public static ICanDo<T> While<T>(this MonoBehaviour mono, Func<bool> check)
+        public static ICanDo<T> While<T>(this MonoBehaviour mono, System.Func<bool> check)
         {
             return mono.GetInvokerFromObjectPool<T>().While(check);
         }
 
-        public static ICanDo<T> Until<T>(this MonoBehaviour mono, Func<bool> check)
+        public static ICanDo<T> Until<T>(this MonoBehaviour mono, System.Func<bool> check)
         {
             return mono.GetInvokerFromObjectPool<T>().Until(check);
         }
 
-        public static Coroutine After<T>(this MonoBehaviour mono, float seconds, Action<T> func, T arg = default)
+        public static Coroutine After<T>(this MonoBehaviour mono, float seconds, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().After(seconds).Do(func, arg);
         }
 
-        public static Coroutine After<T>(this MonoBehaviour mono, float seconds, bool realtime, Action<T> func, T arg = default)
+        public static Coroutine After<T>(this MonoBehaviour mono, float seconds, bool realtime, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().After(seconds, realtime).Do(func, arg);
         }
 
-        public static Coroutine AfterRealtime<T>(this MonoBehaviour mono, float seconds, Action<T> func, T arg = default)
+        public static Coroutine AfterRealtime<T>(this MonoBehaviour mono, float seconds, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().After(seconds, true).Do(func, arg);
         }
 
-        public static Coroutine NextFrame<T>(this MonoBehaviour mono, Action<T> func, T arg = default)
+        public static Coroutine NextFrame<T>(this MonoBehaviour mono, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().NextFrame().Do(func, arg);
         }
 
-        public static Coroutine NextFixed<T>(this MonoBehaviour mono, Action<T> func, T arg = default)
+        public static Coroutine NextFixed<T>(this MonoBehaviour mono, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().NextFixed().Do(func, arg);
         }
 
-        public static Coroutine When<T>(this MonoBehaviour mono, Func<bool> check, Action<T> func, T arg = default)
+        public static Coroutine When<T>(this MonoBehaviour mono, System.Func<bool> check, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().When(check).Do(func, arg);
         }
 
-        public static Coroutine Every<T>(this MonoBehaviour mono, float seconds, Action<T> func, T arg = default)
+        public static Coroutine Every<T>(this MonoBehaviour mono, float seconds, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().Every(seconds).Do(func, arg);
         }
 
-        public static Coroutine Every<T>(this MonoBehaviour mono, float seconds, bool realtime, Action<T> func, T arg = default)
+        public static Coroutine Every<T>(this MonoBehaviour mono, float seconds, bool realtime, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().Every(seconds, realtime).Do(func, arg);
         }
 
-        public static Coroutine EveryRealtime<T>(this MonoBehaviour mono, float seconds, Action<T> func, T arg = default)
+        public static Coroutine EveryRealtime<T>(this MonoBehaviour mono, float seconds, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().Every(seconds, true).Do(func, arg);
         }
 
-        public static Coroutine EachFrame<T>(this MonoBehaviour mono, Action<T> func, T arg = default)
+        public static Coroutine EachFrame<T>(this MonoBehaviour mono, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().EachFrame().Do(func, arg);
         }
 
-        public static Coroutine EachFixed<T>(this MonoBehaviour mono, Action<T> func, T arg = default)
+        public static Coroutine EachFixed<T>(this MonoBehaviour mono, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().EachFixed().Do(func, arg);
         }
 
-        public static Coroutine RepeatForever<T>(this MonoBehaviour mono, Action<T> func, T arg = default)
+        public static Coroutine RepeatForever<T>(this MonoBehaviour mono, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().RepeatForever().Do(func, arg);
         }
 
-        public static Coroutine Repeat<T>(this MonoBehaviour mono, int repetitions, Action<T> func, T arg = default)
+        public static Coroutine Repeat<T>(this MonoBehaviour mono, int repetitions, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().Repeat(repetitions).Do(func, arg);
         }
 
-        public static Coroutine While<T>(this MonoBehaviour mono, Func<bool> check, Action<T> func, T arg = default)
+        public static Coroutine While<T>(this MonoBehaviour mono, System.Func<bool> check, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().While(check).Do(func, arg);
         }
 
-        public static Coroutine Until<T>(this MonoBehaviour mono, Func<bool> check, Action<T> func, T arg = default)
+        public static Coroutine Until<T>(this MonoBehaviour mono, System.Func<bool> check, System.Action<T> func, T arg = default)
         {
             return mono.GetInvokerFromObjectPool<T>().Until(check).Do(func, arg);
         }
@@ -315,7 +314,7 @@ namespace HHG.Common.Runtime
             return mono.GetInvokerFromObjectPool().NextFixed();
         }
 
-        public static ICanAddFrequencyOrTerminator<object> When(this MonoBehaviour mono, Func<bool> check)
+        public static ICanAddFrequencyOrTerminator<object> When(this MonoBehaviour mono, System.Func<bool> check)
         {
             return mono.GetInvokerFromObjectPool().When(check);
         }
@@ -350,87 +349,87 @@ namespace HHG.Common.Runtime
             return mono.GetInvokerFromObjectPool().Repeat(repetitions);
         }
 
-        public static ICanDo<object> While(this MonoBehaviour mono, Func<bool> check)
+        public static ICanDo<object> While(this MonoBehaviour mono, System.Func<bool> check)
         {
             return mono.GetInvokerFromObjectPool().While(check);
         }
 
-        public static ICanDo<object> Until(this MonoBehaviour mono, Func<bool> check)
+        public static ICanDo<object> Until(this MonoBehaviour mono, System.Func<bool> check)
         {
             return mono.GetInvokerFromObjectPool().Until(check);
         }
 
-        public static Coroutine After(this MonoBehaviour mono, float seconds, Action<object> func, object arg = default)
+        public static Coroutine After(this MonoBehaviour mono, float seconds, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().After(seconds).Do(func, arg);
         }
 
-        public static Coroutine After(this MonoBehaviour mono, float seconds, bool realtime, Action<object> func, object arg = default)
+        public static Coroutine After(this MonoBehaviour mono, float seconds, bool realtime, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().After(seconds, realtime).Do(func, arg);
         }
 
-        public static Coroutine AfterRealtime(this MonoBehaviour mono, float seconds, Action<object> func, object arg = default)
+        public static Coroutine AfterRealtime(this MonoBehaviour mono, float seconds, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().After(seconds, true).Do(func, arg);
         }
 
-        public static Coroutine NextFrame(this MonoBehaviour mono, Action<object> func, object arg = default)
+        public static Coroutine NextFrame(this MonoBehaviour mono, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().NextFrame().Do(func, arg);
         }
 
-        public static Coroutine NextFixed(this MonoBehaviour mono, Action<object> func, object arg = default)
+        public static Coroutine NextFixed(this MonoBehaviour mono, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().NextFixed().Do(func, arg);
         }
 
-        public static Coroutine When(this MonoBehaviour mono, Func<bool> check, Action<object> func, object arg = default)
+        public static Coroutine When(this MonoBehaviour mono, System.Func<bool> check, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().When(check).Do(func, arg);
         }
 
-        public static Coroutine Every(this MonoBehaviour mono, float seconds, Action<object> func, object arg = default)
+        public static Coroutine Every(this MonoBehaviour mono, float seconds, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().Every(seconds).Do(func, arg);
         }
 
-        public static Coroutine Every(this MonoBehaviour mono, float seconds, bool realtime, Action<object> func, object arg = default)
+        public static Coroutine Every(this MonoBehaviour mono, float seconds, bool realtime, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().Every(seconds, realtime).Do(func, arg);
         }
 
-        public static Coroutine EveryRealtime(this MonoBehaviour mono, float seconds, Action<object> func, object arg = default)
+        public static Coroutine EveryRealtime(this MonoBehaviour mono, float seconds, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().Every(seconds, true).Do(func, arg);
         }
 
-        public static Coroutine EachFrame(this MonoBehaviour mono, Action<object> func, object arg = default)
+        public static Coroutine EachFrame(this MonoBehaviour mono, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().EachFrame().Do(func, arg);
         }
 
-        public static Coroutine EachFixed(this MonoBehaviour mono, Action<object> func, object arg = default)
+        public static Coroutine EachFixed(this MonoBehaviour mono, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().EachFixed().Do(func, arg);
         }
 
-        public static Coroutine RepeatForever(this MonoBehaviour mono, Action<object> func, object arg = default)
+        public static Coroutine RepeatForever(this MonoBehaviour mono, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().RepeatForever().Do(func, arg);
         }
 
-        public static Coroutine Repeat(this MonoBehaviour mono, int repetitions, Action<object> func, object arg = default)
+        public static Coroutine Repeat(this MonoBehaviour mono, int repetitions, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().Repeat(repetitions).Do(func, arg);
         }
 
-        public static Coroutine While(this MonoBehaviour mono, Func<bool> check, Action<object> func, object arg = default)
+        public static Coroutine While(this MonoBehaviour mono, System.Func<bool> check, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().While(check).Do(func, arg);
         }
 
-        public static Coroutine Until(this MonoBehaviour mono, Func<bool> check, Action<object> func, object arg = default)
+        public static Coroutine Until(this MonoBehaviour mono, System.Func<bool> check, System.Action<object> func, object arg = default)
         {
             return mono.GetInvokerFromObjectPool().Until(check).Do(func, arg);
         }

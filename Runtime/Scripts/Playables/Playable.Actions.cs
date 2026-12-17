@@ -1,23 +1,21 @@
-using System;
-
 namespace HHG.Common.Runtime
 {
     public partial class Playable
     {
         private readonly struct Actions
         {
-            public readonly Action<object> Play;
-            public readonly Action<object> Stop;
-            public readonly Action<object> Pause;
-            public readonly Action<object> Resume;
-            public readonly Func<object, bool> IsPlaying;
+            public readonly System.Action<object> Play;
+            public readonly System.Action<object> Stop;
+            public readonly System.Action<object> Pause;
+            public readonly System.Action<object> Resume;
+            public readonly System.Func<object, bool> IsPlaying;
 
             public Actions(
-                Action<object> play, 
-                Action<object> stop = null, 
-                Action<object> pause = null, 
-                Action<object> resume = null,
-                Func<object, bool> isPlaying = null)
+                System.Action<object> play, 
+                System.Action<object> stop = null, 
+                System.Action<object> pause = null, 
+                System.Action<object> resume = null,
+                System.Func<object, bool> isPlaying = null)
             {
                 Play = play;
                 Stop = stop;

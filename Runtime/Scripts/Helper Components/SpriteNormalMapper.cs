@@ -5,7 +5,7 @@ using UnityEditor;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Dungeonspire
+namespace HHG.Common.Runtime
 {
     public class SpriteNormalMapper : MonoBehaviour
     {

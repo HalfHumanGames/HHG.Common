@@ -1,23 +1,22 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace HHG.Common.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class ActionLoadSceneAsync : IActionAsync
     {
         [SerializeField] private SerializedScene scene;
 
-        private Action onLoaded;
+        private System.Action onLoaded;
 
         public ActionLoadSceneAsync()
         {
 
         }
 
-        public ActionLoadSceneAsync(SerializedScene scene, Action onLoaded = null)
+        public ActionLoadSceneAsync(SerializedScene scene, System.Action onLoaded = null)
         {
             this.scene = scene;
             this.onLoaded = onLoaded;

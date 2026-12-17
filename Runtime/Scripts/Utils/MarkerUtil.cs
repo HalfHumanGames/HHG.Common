@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,7 +23,7 @@ namespace HHG.Common.Runtime
         }
     }
 
-    public struct Mark : IEquatable<Mark>
+    public struct Mark : System.IEquatable<Mark>
     {
         public object Id { get; set; }
         public Vector2Int Position { get; set; }

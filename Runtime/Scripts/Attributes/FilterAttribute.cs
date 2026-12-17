@@ -1,15 +1,14 @@
-using System;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
 {
     public class FilterAttribute : PropertyAttribute
     {
-        public Type Type => type;
+        public System.Type Type => type;
 
-        private Type type;
+        private System.Type type;
 
-        public FilterAttribute(Type typeFilter)
+        public FilterAttribute(System.Type typeFilter)
         {
             type = typeFilter;
         }

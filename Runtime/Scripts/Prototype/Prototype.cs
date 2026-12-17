@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System;
 
 namespace HHG.Common.Runtime
 {
@@ -8,7 +7,7 @@ namespace HHG.Common.Runtime
     {
         public bool IsOriginal => original == null;
         public Prototype Original => original;
-        public event Action OnReturnToPool;
+        public event System.Action OnReturnToPool;
 
         private Prototype original;
         private List<Prototype> pool;

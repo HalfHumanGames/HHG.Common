@@ -1,4 +1,4 @@
-namespace Dungeonspire
+namespace HHG.Common.Runtime
 {
     public interface IFriend<T> where T : class
     {

@@ -6,31 +6,31 @@ namespace HHG.Common.Runtime
 {
     public static class ResolutionUtil
     {
-        private static Resolution[] _resolutions;
+        private static Resolution[] resolutions;
         public static Resolution[] Resolutions
         {
             get
             {
-                if (_resolutions == null)
+                if (resolutions == null)
                 {
-                    _resolutions = Screen.resolutions.Distinct(ResolutionSizeEqualityComparer.Instance).OrderBy(r => r.width).ThenBy(r => r.height).ToArray();
+                    resolutions = Screen.resolutions.Distinct(ResolutionSizeEqualityComparer.Instance).OrderBy(r => r.width).ThenBy(r => r.height).ToArray();
                 }
 
-                return _resolutions;
+                return resolutions;
             }
         }
 
-        private static string[] _resolutionsFormatted;
+        private static string[] resolutionsFormatted;
         public static string[] ResolutionsFormatted
         {
             get
             {
-                if (_resolutionsFormatted == null)
+                if (resolutionsFormatted == null)
                 {
-                    _resolutionsFormatted = Resolutions.Select(r => r.ToStringWithoutRefreshRate()).ToArray();
+                    resolutionsFormatted = Resolutions.Select(r => r.ToStringWithoutRefreshRate()).ToArray();
                 }
 
-                return _resolutionsFormatted;
+                return resolutionsFormatted;
             }
         }
 

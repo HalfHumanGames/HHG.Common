@@ -1,4 +1,4 @@
-using System;
+#if HHG_INPUTSYSTEM
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -28,11 +28,11 @@ namespace HHG.Common.Runtime
 
         private struct Cheat
         {
-            public Action Action;
+            public System.Action Action;
             public string Description;
             public string MethodName;
 
-            public Cheat(Action action, string description, string methodName)
+            public Cheat(System.Action action, string description, string methodName)
             {
                 Action = action;
                 Description = description;
@@ -59,7 +59,7 @@ namespace HHG.Common.Runtime
                 {
                     cheats[attribute.Key] = new Cheat
                     (
-                        (Action)Delegate.CreateDelegate(typeof(Action), this, method),
+                        (System.Action)System.Delegate.CreateDelegate(typeof(System.Action), this, method),
                         attribute.Description,
                         method.Name.ToNicified()
                     );
@@ -124,3 +124,4 @@ namespace HHG.Common.Runtime
         }
     }
 }
+#endif

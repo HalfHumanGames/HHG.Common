@@ -1,3 +1,4 @@
+#if HHG_ADDRESSABLES
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.AddressableAssets;
@@ -20,3 +21,4 @@ namespace HHG.Common.Runtime
         }
     }
 }
+#endif

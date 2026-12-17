@@ -1,0 +1,42 @@
+{
+    "name": "HHG.Common.Tilemap.Editor",
+    "rootNamespace": "HHG.Common.Editor",
+    "references": [
+        "GUID:8413476b1284ef74fa7300662f10cca9",
+        "GUID:27dc93bf233a4c318243c7edbb672b86",
+        "GUID:58e50624d553f054bb18bfdd8f73e24c",
+        "GUID:1b845e2499b39be4aab3e6ac2c8aa02a",
+        "GUID:3a9781db4804a9945b9883f3a7c46d45",
+        "GUID:613783dc1674e844b87788ea74ede0f6"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HHG_TILEMAP",
+        "HHG_TILEMAP_EDITOR"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.modules.tilemap",
+            "expression": "1.0.0",
+            "define": "HHG_TILEMAP"
+        },
+        {
+            "name": "com.unity.2d.tilemap",
+            "expression": "1.0.0",
+            "define": "HHG_TILEMAP_EDITOR"
+        },
+        {
+            "name": "com.unity.2d.tilemap.extras",
+            "expression": "1.0.0",
+            "define": "HHG_TILEMAP_EXTRAS"
+        }
+    ],
+    "noEngineReferences": false
+}

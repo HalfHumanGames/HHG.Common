@@ -1,0 +1,26 @@
+{
+    "name": "HHG.Common.Splines",
+    "rootNamespace": "HHG.Common.Runtime",
+    "references": [
+        "GUID:8413476b1284ef74fa7300662f10cca9",
+        "GUID:21d1eb854b91ade49bc69a263d12bee2",
+        "GUID:d8b63aba1907145bea998dd612889d6b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HHG_SPLINES"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.splines",
+            "expression": "2.0.0",
+            "define": "HHG_SPLINES"
+        }
+    ],
+    "noEngineReferences": false
+}

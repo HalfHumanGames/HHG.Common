@@ -1,10 +1,9 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace HHG.Common.Runtime
 {
-    public abstract class TimedEvent : IComparable<TimedEvent>
+    public abstract class TimedEvent : System.IComparable<TimedEvent>
     {
         public object WeakContext => weakContext;
         public bool IsExpired => timeRemaining <= 0f;
@@ -13,12 +12,12 @@ namespace HHG.Common.Runtime
         protected object weakContext;
         protected float timeRemaining;
 
-        public event Action<TimedEvent, float> WeakSchedule;
-        public event Action<TimedEvent, float> WeakRescheduled;
-        public event Action<TimedEvent, float> WeakUpdate;
-        public event Action<TimedEvent, float> WeakLateUpdate;
-        public event Action<TimedEvent> WeakUnscheduled;
-        public event Action<TimedEvent> WeakExpired;
+        public event System.Action<TimedEvent, float> WeakSchedule;
+        public event System.Action<TimedEvent, float> WeakRescheduled;
+        public event System.Action<TimedEvent, float> WeakUpdate;
+        public event System.Action<TimedEvent, float> WeakLateUpdate;
+        public event System.Action<TimedEvent> WeakUnscheduled;
+        public event System.Action<TimedEvent> WeakExpired;
 
         public TimedEvent()
         {
@@ -160,12 +159,12 @@ namespace HHG.Common.Runtime
 
         private T context;
 
-        public event Action<TimedEvent<T>, float> Scheduled;
-        public event Action<TimedEvent<T>, float> Rescheduled;
-        public event Action<TimedEvent<T>, float> Updated;
-        public event Action<TimedEvent<T>, float> LateUpdated;
-        public event Action<TimedEvent<T>> Unscheduled;
-        public event Action<TimedEvent<T>> Expired;
+        public event System.Action<TimedEvent<T>, float> Scheduled;
+        public event System.Action<TimedEvent<T>, float> Rescheduled;
+        public event System.Action<TimedEvent<T>, float> Updated;
+        public event System.Action<TimedEvent<T>, float> LateUpdated;
+        public event System.Action<TimedEvent<T>> Unscheduled;
+        public event System.Action<TimedEvent<T>> Expired;
 
         public TimedEvent()
         {
@@ -201,7 +200,7 @@ namespace HHG.Common.Runtime
             }
             else
             {
-                throw new ArgumentException($"Invalid context type: {ctx?.GetType()}");
+                throw new System.ArgumentException($"Invalid context type: {ctx?.GetType()}");
             }
         }
 

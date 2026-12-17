@@ -1,0 +1,25 @@
+{
+    "name": "HHG.Common.Animation2D",
+    "rootNamespace": "HHG.Common.Runtime",
+    "references": [
+        "GUID:8413476b1284ef74fa7300662f10cca9",
+        "GUID:41524c21c95e5fe4dbc5b48bd21995a4"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HHG_ANIMATION2D"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.2d.animation",
+            "expression": "1.0.0",
+            "define": "HHG_ANIMATION2D"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.Events;
 #if UNITY_EDITOR
@@ -13,7 +12,7 @@ namespace HHG.Common.Runtime
         public virtual int Priority => 0;
         public abstract bool HasAsset { get; }
 
-        [SerializeField, HideInInspector] private string id = Guid.NewGuid().ToString();
+        [SerializeField, HideInInspector] private string id = System.Guid.NewGuid().ToString();
 
         public enum LoadMode
         {

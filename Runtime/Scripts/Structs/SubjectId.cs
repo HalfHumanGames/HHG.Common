@@ -1,13 +1,11 @@
-﻿using System;
-
-namespace HHG.Common.Runtime
+﻿namespace HHG.Common.Runtime
 {
-    public struct SubjectId : IEquatable<SubjectId>
+    public struct SubjectId : System.IEquatable<SubjectId>
     {
-        public Type Type { get; set; }
+        public System.Type Type { get; set; }
         public object Id { get; set; }
 
-        public SubjectId(Type type, object id)
+        public SubjectId(System.Type type, object id)
         {
             Type = type;
             Id = id;

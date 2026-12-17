@@ -8,6 +8,9 @@ namespace HHG.Common.Runtime
         public SerializedScene NewGameScene => newGameScene;
         public SerializedScene MidGameScene => midGameScene;
         public SerializedScene HubGameScene => hubGameScene;
+        public bool HasNewGameScene => !string.IsNullOrEmpty(newGameScene.SceneName);
+        public bool HasMidGameScene => !string.IsNullOrEmpty(midGameScene.SceneName);
+        public bool HasHubGameScene => !string.IsNullOrEmpty(hubGameScene.SceneName);
 
         [SerializeField] private SerializedScene newGameScene;
         [SerializeField] private SerializedScene midGameScene;

@@ -1,0 +1,37 @@
+{
+    "name": "HHG.Common.Animation2D.Editor",
+    "rootNamespace": "HHG.Common.Editor",
+    "references": [
+        "GUID:8413476b1284ef74fa7300662f10cca9",
+        "GUID:58e50624d553f054bb18bfdd8f73e24c",
+        "GUID:41524c21c95e5fe4dbc5b48bd21995a4",
+        "GUID:7e93558c536f24149a3181fbe0a14523",
+        "GUID:2c573e6b271651846a79655161004c5b",
+        "GUID:bcb706ca0f6dd48449aa27a93faa899c"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HHG_ANIMATION2D",
+        "HHG_PSDIMPORTER"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.2d.animation",
+            "expression": "1.0.0",
+            "define": "HHG_ANIMATION2D"
+        },
+        {
+            "name": "com.unity.2d.psdimporter",
+            "expression": "1.0.0",
+            "define": "HHG_PSDIMPORTER"
+        }
+    ],
+    "noEngineReferences": false
+}

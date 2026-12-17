@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
@@ -137,24 +136,24 @@ namespace HHG.Common.Runtime
         public class SetParamBase
         {
             public string Name;
-            [NonSerialized]
+            [System.NonSerialized]
             public int Hash;
             public WhenFlags When;
         }
 
-        [Serializable]
+        [System.Serializable]
         public class SetBool : SetParamBase
         {
             public bool Value;
         }
 
-        [Serializable]
+        [System.Serializable]
         public class SetFloat : SetParamBase
         {
             public float Value;
         }
 
-        [Serializable]
+        [System.Serializable]
         public class SetInt : SetParamBase
         {
             public int Value;

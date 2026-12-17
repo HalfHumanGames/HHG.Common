@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +5,7 @@ namespace HHG.Common.Runtime
 {
     public partial class Playable
     {
-        private static readonly Dictionary<Type, Actions> creators = new Dictionary<Type, Actions>();
+        private static readonly Dictionary<System.Type, Actions> creators = new Dictionary<System.Type, Actions>();
 
         static Playable()
         {
@@ -45,11 +44,11 @@ namespace HHG.Common.Runtime
         }
 
         public static void Register<T>(
-            Action<T> play, 
-            Action<T> stop = null, 
-            Action<T> pause = null,
-            Action<T> resume = null, 
-            Func<T, bool> isPlaying = null) where T : Component
+            System.Action<T> play, 
+            System.Action<T> stop = null, 
+            System.Action<T> pause = null,
+            System.Action<T> resume = null, 
+            System.Func<T, bool> isPlaying = null) where T : Component
         {
             stop ??= _ => { };
             pause ??= _ => { };
@@ -69,9 +68,9 @@ namespace HHG.Common.Runtime
             creators.Remove(typeof(T));
         }
 
-        private static bool TryGetActions(Type type, out Actions actions)
+        private static bool TryGetActions(System.Type type, out Actions actions)
         {
-            Type current = type;
+            System.Type current = type;
             while (current != null && current != typeof(MonoBehaviour))
             {
                 if (creators.TryGetValue(current, out actions))
@@ -94,7 +93,7 @@ namespace HHG.Common.Runtime
 
                 foreach (Component component in components)
                 {
-                    Type type = component.GetType();
+                    System.Type type = component.GetType();
 
                     if (TryGetActions(type, out Actions actions))
                     {
@@ -115,11 +114,11 @@ namespace HHG.Common.Runtime
 
         public static Playable Create<T>(
             GameObject gameObject, 
-            Action<T> play, 
-            Action<T> stop = null, 
-            Action<T> pause = null, 
-            Action<T> resume = null, 
-            Func<T, bool> isPlaying = null) where T : Component
+            System.Action<T> play, 
+            System.Action<T> stop = null, 
+            System.Action<T> pause = null, 
+            System.Action<T> resume = null, 
+            System.Func<T, bool> isPlaying = null) where T : Component
         {
             Playable root = new Playable();
 

@@ -1,9 +1,8 @@
-using System;
 using Random = UnityEngine.Random;
 
 namespace HHG.Common.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public struct MinMaxFloat
     {
         public float NextRand => Random.Range(Min, Max);

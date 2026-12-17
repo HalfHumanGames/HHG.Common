@@ -1,10 +1,9 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class TreeNode<TNode, TData> where TNode : TreeNode<TNode, TData>
     {
         public TData Value => value;

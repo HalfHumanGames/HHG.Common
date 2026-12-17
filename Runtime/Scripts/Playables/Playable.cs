@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,17 +10,17 @@ namespace HHG.Common.Runtime
 
         public bool IsPlaying => isPlaying?.Invoke() == true || children.Any(c => c.IsPlaying);
 
-        private readonly Action play;
-        private readonly Action stop;
-        private readonly Action pause;
-        private readonly Action resume;
-        private readonly Func<bool> isPlaying;
+        private readonly System.Action play;
+        private readonly System.Action stop;
+        private readonly System.Action pause;
+        private readonly System.Action resume;
+        private readonly System.Func<bool> isPlaying;
         private readonly List<Playable> children = new List<Playable>();
 
-        public event Action Played;
-        public event Action Stopped;
-        public event Action Paused;
-        public event Action Resumed;
+        public event System.Action Played;
+        public event System.Action Stopped;
+        public event System.Action Paused;
+        public event System.Action Resumed;
 
         public Playable()
         {
@@ -29,11 +28,11 @@ namespace HHG.Common.Runtime
         }
 
         public Playable(
-            Action play, 
-            Action stop = null, 
-            Action pause = null, 
-            Action resume = null, 
-            Func<bool> isPlaying = null)
+            System.Action play, 
+            System.Action stop = null, 
+            System.Action pause = null, 
+            System.Action resume = null, 
+            System.Func<bool> isPlaying = null)
         {
             this.play = play;
             this.stop = stop;

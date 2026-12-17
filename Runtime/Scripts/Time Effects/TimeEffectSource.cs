@@ -8,7 +8,7 @@ namespace HHG.Common.Runtime
         public bool IsPlaying => TimeEffectManager.HasInstance && TimeEffectManager.Instance.CurrentSource == this;
 
         [SerializeField] private ConflictMode conflictMode;
-        [SerializeReference, ReorderableList, SubclassSelector] private List<TimeEffect> effects = new List<TimeEffect>();
+        [SerializeReference, ReorderableList, ReferencePicker] private List<TimeEffect> effects = new List<TimeEffect>();
 
         public void Play()
         {

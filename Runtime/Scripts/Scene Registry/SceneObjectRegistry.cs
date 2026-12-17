@@ -10,14 +10,14 @@ namespace HHG.Common.Runtime
         [EditorButton(nameof(AddChild), "+")]
         [SerializeField] private string childName = "New Scene Object";
 
-#if UNITY_EDITOR
         private void AddChild()
         {
+#if UNITY_EDITOR
             GameObject child = new GameObject(childName);
             child.transform.SetParent(transform);
             child.AddComponent<SceneObjectId>();
             Undo.RegisterCreatedObjectUndo(child, "Add Scene Object");
-        }
 #endif
+        }
     }
 }

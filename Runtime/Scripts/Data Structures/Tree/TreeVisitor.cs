@@ -1,7 +1,7 @@
 using HHG.Common.Runtime;
 using System.Collections.Generic;
 
-namespace HHG.LockKeySystem.Runtime
+namespace HHG.Common.Runtime
 {
     public class TreeVisitor<TNode, TData> where TNode : TreeNode<TNode, TData>
     {

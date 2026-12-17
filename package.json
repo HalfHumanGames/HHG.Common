@@ -3,8 +3,7 @@
   "version": "1.0.1",
   "displayName": "HHG - Common",
   "description": "Common dependencies for our Unity packages",
-  "unity": "2020.3",
-  "unityRelease": "6f1",
+  "unity": "6000.0",
   "documentationUrl": "https://github.com/HalfHumanGames/HHG.Common/blob/main/README.md",
   "changelogUrl": "https://github.com/HalfHumanGames/HHG.Common/blob/main/CHANGELOG.md",
   "licensesUrl": "https://github.com/HalfHumanGames/HHG.Common/blob/main/LICENSE",
@@ -20,12 +19,13 @@
     "url": "https://github.com/HalfHumanGames"
   },
   "dependencies": {
-    "com.unity.addressables": "1.21.20",
-    "com.unity.mathematics": "1.2.6",
-    "com.unity.textmeshpro": "3.0.8",
-    "com.unity.splines": "2.4.0",
-    "com.unity.inputsystem": "1.8.1",
-    "com.unity.timeline": "1.8.10",
-    "com.mackysoft.serializereference-extensions": "1.4.0"
-  }
+    "com.unity.ugui": "2.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Samples",
+      "description": "Sample cheat manager, difficulty, options and save file assets.",
+      "path": "Samples~/Samples"
+    }
+  ]
 }

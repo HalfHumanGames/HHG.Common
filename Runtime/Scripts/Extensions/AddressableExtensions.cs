@@ -1,3 +1,4 @@
+#if HHG_ADDRESSABLES
 using UnityEngine.AddressableAssets;
 
 namespace HHG.Common.Runtime
@@ -10,3 +11,4 @@ namespace HHG.Common.Runtime
         }
     }
 }
+#endif

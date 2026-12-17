@@ -1,11 +1,10 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace HHG.Common.Runtime
 {
-    public abstract class EnumGrid<T> : IEnumerable<KeyValuePair<Vector3Int, T>> where T : Enum
+    public abstract class EnumGrid<T> : IEnumerable<KeyValuePair<Vector3Int, T>> where T : System.Enum
     {
         public bool IsValid => sprite != null;
 

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -35,11 +34,11 @@ namespace HHG.Common.Runtime
         public static string WordWrap(this string text, int maxLineLength)
         {
             if (string.IsNullOrWhiteSpace(text)) return string.Empty;
-            if (maxLineLength <= 0) throw new ArgumentException("'length' must be > 0");
+            if (maxLineLength <= 0) throw new System.ArgumentException("'length' must be > 0");
 
             sb.Clear();
 
-            string[] split = text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+            string[] split = text.Split(new[] { "\r\n", "\n" }, System.StringSplitOptions.None);
             for (int i = 0; i < split.Length; i++)
             {
                 string line = split[i];
@@ -52,7 +51,7 @@ namespace HHG.Common.Runtime
 
                 int visibleLength = 0;
 
-                foreach (var word in line.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                foreach (var word in line.Split(' ', System.StringSplitOptions.RemoveEmptyEntries))
                 {
                     int wordVisibleLen = word.CountVisibleCharacters();
 
@@ -101,7 +100,9 @@ namespace HHG.Common.Runtime
                     continue;
                 }
                 if (!inTag)
+                {
                     count++;
+                }
             }
             return count;
         }
@@ -113,19 +114,19 @@ namespace HHG.Common.Runtime
 
         public static string ReplaceMany(this string s, char[] search, char replace)
         {
-            string[] temp = s.Split(search, StringSplitOptions.RemoveEmptyEntries);
+            string[] temp = s.Split(search, System.StringSplitOptions.RemoveEmptyEntries);
             return string.Join(replace, temp);
         }
 
         public static string ReplaceMany(this string s, string[] search, string replace)
         {
-            string[] temp = s.Split(search, StringSplitOptions.RemoveEmptyEntries);
+            string[] temp = s.Split(search, System.StringSplitOptions.RemoveEmptyEntries);
             return string.Join(replace, temp);
         }
 
         public static string ReplaceMany(this string s, char[] search, string replace)
         {
-            string[] temp = s.Split(search, StringSplitOptions.RemoveEmptyEntries);
+            string[] temp = s.Split(search, System.StringSplitOptions.RemoveEmptyEntries);
             return string.Join(replace, temp);
         }
 

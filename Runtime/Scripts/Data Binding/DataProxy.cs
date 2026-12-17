@@ -1,12 +1,11 @@
-using System;
 using System.Collections.Generic;
 
 namespace HHG.Common.Runtime
 {
     public class DataProxy<T> : IDataProxy<T>
     {
-        private readonly Func<T> getter;
-        private readonly Action<T> setter;
+        private readonly System.Func<T> getter;
+        private readonly System.Action<T> setter;
         private readonly List<DataBinding<T>> bindings = new List<DataBinding<T>>();
 
         public T Value
@@ -24,15 +23,15 @@ namespace HHG.Common.Runtime
 
         public object WeakValue { get => Value; set => Value = (T)value; }
 
-        public DataProxy(Func<T> get, Action<T> set)
+        public DataProxy(System.Func<T> get, System.Action<T> set)
         {
             getter = get;
             setter = set;
         }
 
-        public IDataProxy WeakBind(Action<object> bind = null) => Bind(o => bind(o));
+        public IDataProxy WeakBind(System.Action<object> bind = null) => Bind(o => bind(o));
 
-        public IDataProxy<T> Bind(Action<T> bind = null)
+        public IDataProxy<T> Bind(System.Action<T> bind = null)
         {
             DataBinding<T> binding = new DataBinding<T>(this, bind);
             binding.Set(getter());

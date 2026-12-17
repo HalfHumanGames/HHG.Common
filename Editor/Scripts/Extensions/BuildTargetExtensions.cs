@@ -1,4 +1,3 @@
-using System;
 using UnityEditor;
 
 namespace HHG.Common.Editor
@@ -17,7 +16,7 @@ namespace HHG.Common.Editor
                 case BuildTarget.StandaloneWindows64: return "exe";
             }
 
-            throw new NotImplementedException($"No extensions defined for target: {target}");
+            throw new System.NotImplementedException($"No extensions defined for target: {target}");
         }
 
         public static string GetDisplayName(this BuildTarget target)

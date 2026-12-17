@@ -12,8 +12,8 @@ namespace HHG.Common.Runtime
 
         public virtual string DefaultFileName => nameof(ScriptableSavable);
 
-        [SerializeReference, SubclassSelector] private IIO io = new FileIO();
-        [SerializeReference, SubclassSelector] private ISerializer serializer = new JsonSerializer();
+        [SerializeReference, ReferencePicker] private IIO io = new FileIO();
+        [SerializeReference, ReferencePicker] private ISerializer serializer = new JsonSerializer();
 
         [SerializeField, HideInInspector] private SerializedDateTime lastSaved;
 
